@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>hey duddy 🌸</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink: #ff85a1;
+    --soft-pink: #ffc8d6;
+    --lavender: #c9b8ff;
+    --mint: #b8f0e6;
+    --yellow: #ffe599;
+    --peach: #ffd6b8;
+    --white: #fff9fc;
+    --text: #5c3d5e;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: linear-gradient(135deg, #ffeef8 0%, #f0eaff 40%, #eafff8 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+    color: var(--text);
+  }
+
+  /* Floating bg blobs */
+  .blob {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.35;
+    animation: blobFloat 8s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .blob1 { width: 320px; height: 320px; background: var(--soft-pink); top: -80px; left: -80px; animation-delay: 0s; }
+  .blob2 { width: 280px; height: 280px; background: var(--lavender); bottom: -60px; right: -60px; animation-delay: 2s; }
+  .blob3 { width: 200px; height: 200px; background: var(--mint); top: 50%; left: 60%; animation-delay: 4s; }
+  .blob4 { width: 180px; height: 180px; background: var(--yellow); top: 20%; right: 10%; animation-delay: 1s; }
+
+  @keyframes blobFloat {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(20px, -20px) scale(1.08); }
+  }
+
+  /* Floating emojis */
+  .floaty {
+    position: fixed;
+    font-size: 1.6rem;
+    animation: floatyAnim linear infinite;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.7;
+  }
+  @keyframes floatyAnim {
+    0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.7; }
+    90% { opacity: 0.7; }
+    100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* Sparkle */
+  .sparkle {
+    position: fixed;
+    width: 6px; height: 6px;
+    background: white;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 10;
+    animation: sparkleAnim 0.8s ease-out forwards;
+  }
+  @keyframes sparkleAnim {
+    0% { transform: scale(0); opacity: 1; }
+    100% { transform: scale(3); opacity: 0; }
+  }
+
+  /* Card */
+  .card {
+    position: relative;
+    z-index: 5;
+    background: rgba(255,255,255,0.72);
+    backdrop-filter: blur(18px);
+    border: 2.5px solid rgba(255,255,255,0.9);
+    border-radius: 32px;
+    padding: 52px 48px 48px;
+    max-width: 500px;
+    width: 90vw;
+    text-align: center;
+    box-shadow: 0 12px 60px rgba(200,140,200,0.18), 0 2px 8px rgba(180,120,200,0.08);
+    animation: cardIn 0.7s cubic-bezier(.34,1.56,.64,1) both;
+  }
+  @keyframes cardIn {
+    from { opacity: 0; transform: scale(0.7) translateY(40px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  .slide { display: none; }
+  .slide.active { display: block; animation: slideIn 0.5s cubic-bezier(.34,1.56,.64,1) both; }
+  @keyframes slideIn {
+    from { opacity: 0; transform: scale(0.85) translateY(20px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  .emoji-big {
+    font-size: 4rem;
+    display: block;
+    margin-bottom: 12px;
+    animation: bounce 1.2s ease-in-out infinite;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  h1 {
+    font-family: 'Pacifico', cursive;
+    font-size: 1.85rem;
+    color: var(--pink);
+    margin-bottom: 10px;
+    line-height: 1.3;
+    text-shadow: 0 2px 12px rgba(255,133,161,0.3);
+  }
+
+  p {
+    font-size: 1.05rem;
+    color: #7a5a7a;
+    margin-bottom: 28px;
+    line-height: 1.6;
+    font-weight: 600;
+  }
+
+  .btn-row {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    position: relative;
+    min-height: 56px;
+  }
+
+  .btn {
+    padding: 14px 36px;
+    border: none;
+    border-radius: 50px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    letter-spacing: 0.5px;
+  }
+  .btn:active { transform: scale(0.95) !important; }
+
+  .yes-btn {
+    background: linear-gradient(135deg, var(--pink), #ff5c8a);
+    color: white;
+    box-shadow: 0 6px 24px rgba(255,133,161,0.45);
+  }
+  .yes-btn:hover { transform: scale(1.08); box-shadow: 0 8px 30px rgba(255,133,161,0.55); }
+
+  .no-btn {
+    background: linear-gradient(135deg, #f0e8ff, #d8ccff);
+    color: #9070c0;
+    box-shadow: 0 4px 16px rgba(180,150,255,0.2);
+    position: absolute;
+    transition: none;
+    white-space: nowrap;
+  }
+
+  /* Progress dots */
+  .dots {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 24px;
+  }
+  .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: rgba(200,150,200,0.3);
+    transition: background 0.3s, transform 0.3s;
+  }
+  .dot.active { background: var(--pink); transform: scale(1.3); }
+
+  /* Final slide */
+  .final-msg {
+    font-family: 'Pacifico', cursive;
+    font-size: 1.5rem;
+    color: var(--pink);
+    line-height: 1.6;
+    margin-bottom: 8px;
+  }
+  .final-sub {
+    color: #9a70aa;
+    font-size: 0.95rem;
+    margin-top: 8px;
+  }
+  .confetti-emoji {
+    font-size: 2rem;
+    animation: spin 2s linear infinite;
+    display: inline-block;
+  }
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  /* Heart rain for final */
+  .heart-rain {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 3;
+  }
+  .heart-drop {
+    position: absolute;
+    font-size: 1.4rem;
+    animation: heartFall linear forwards;
+    opacity: 0;
+  }
+  @keyframes heartFall {
+    0% { transform: translateY(-60px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* Wiggle for no btn label change */
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-8deg); }
+    75% { transform: rotate(8deg); }
+  }
+  .wiggle { animation: wiggle 0.4s ease-in-out; }
+</style>
+</head>
+<body>
+
+<!-- Background blobs -->
+<div class="blob blob1"></div>
+<div class="blob blob2"></div>
+<div class="blob blob3"></div>
+<div class="blob blob4"></div>
+
+<!-- Heart rain container -->
+<div class="heart-rain" id="heartRain"></div>
+
+<div class="card">
+
+  <!-- Slide 1 -->
+  <div class="slide active" id="slide0">
+    <span class="emoji-big">🌸</span>
+    <h1>hey duddy!</h1>
+    <p>i have some very important questions for you<br>and you <em>have</em> to answer honestly ok? 🥺</p>
+    <div class="btn-row" style="justify-content:center; position:static;">
+      <button class="btn yes-btn" onclick="nextSlide()">okay okay 💕</button>
+    </div>
+  </div>
+
+  <!-- Slide 2 -->
+  <div class="slide" id="slide1">
+    <span class="emoji-big">🪐</span>
+    <h1>do you ever want some space… away from me?</h1>
+    <p>like even a teeny tiny bit? 🌙</p>
+    <div class="btn-row" id="btnRow1">
+      <button class="btn yes-btn" onclick="nextSlide()">nooo never!! 🫶</button>
+      <button class="btn no-btn" id="noBtn1">yes lol</button>
+    </div>
+  </div>
+
+  <!-- Slide 3 -->
+  <div class="slide" id="slide2">
+    <span class="emoji-big">🍓</span>
+    <h1>am i your favourite little gremlin? 🫠</h1>
+    <p>be honest… you can't lie to this face 🥺</p>
+    <div class="btn-row" id="btnRow2">
+      <button class="btn yes-btn" onclick="nextSlide()">obviously YES 🫂</button>
+      <button class="btn no-btn" id="noBtn2">nah not really</button>
+    </div>
+  </div>
+
+  <!-- Slide 4 -->
+  <div class="slide" id="slide3">
+    <span class="emoji-big">🌈</span>
+    <h1>do you love me even when i'm being chaotic? 🌀</h1>
+    <p>even when i text you 47 memes at 2am? 😂</p>
+    <div class="btn-row" id="btnRow3">
+      <button class="btn yes-btn" onclick="nextSlide()">yes esp then 😭💖</button>
+      <button class="btn no-btn" id="noBtn3">that's too many</button>
+    </div>
+  </div>
+
+  <!-- Slide 5 -->
+  <div class="slide" id="slide4">
+    <span class="emoji-big">✨</span>
+    <h1>will you be my bestie forever & ever?</h1>
+    <p>pinky promise? 🤙 no take-backs allowed!</p>
+    <div class="btn-row" id="btnRow4">
+      <button class="btn yes-btn" onclick="showFinal()">PINKY PROMISE 🩷</button>
+      <button class="btn no-btn" id="noBtn4">i need to think</button>
+    </div>
+  </div>
+
+  <!-- Final Slide -->
+  <div class="slide" id="slideFinal">
+    <span class="emoji-big" style="animation: bounce 0.8s ease-in-out infinite;">🥳</span>
+    <p class="final-msg">YAY!! i knew it!! 🎉</p>
+    <p>you're stuck with me now<br>forever and always duddy 🌸💖</p>
+    <p class="final-sub">no refunds, no exchanges,<br>only cuddles & chaos 🫂✨</p>
+    <br>
+    <span class="confetti-emoji">🎊</span>
+  </div>
+
+  <!-- Dots -->
+  <div class="dots" id="dots">
+    <div class="dot active"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+  </div>
+
+</div>
+
+<script>
+let currentSlide = 0;
+const totalSlides = 5; // not counting final
+const noLabels = [
+  ["yes lol", "wait no—", "ok fine yes", "I GIVE UP YES"],
+  ["nah not really", "maybe u are", "...ok fine yes"],
+  ["that's too many", "...they're cute tho", "yes obviously 😭"],
+  ["i need to think", "thinking…", "ok yes forever!"]
+];
+const noCounts = [0, 0, 0, 0];
+
+function nextSlide() {
+  if (currentSlide < totalSlides - 1) {
+    document.getElementById('slide' + currentSlide).classList.remove('active');
+    currentSlide++;
+    document.getElementById('slide' + currentSlide).classList.add('active');
+    updateDots();
+    spawnSparkles();
+  }
+}
+
+function showFinal() {
+  document.getElementById('slide' + currentSlide).classList.remove('active');
+  document.getElementById('slideFinal').classList.add('active');
+  document.getElementById('dots').style.display = 'none';
+  startHeartRain();
+  spawnSparkles(20);
+}
+
+function updateDots() {
+  const dots = document.querySelectorAll('.dot');
+  dots.forEach((d, i) => {
+    d.classList.toggle('active', i === currentSlide);
+  });
+}
+
+// Runaway NO button logic
+function setupNoButton(id, slideIndex) {
+  const btn = document.getElementById(id);
+  if (!btn) return;
+  const container = btn.parentElement;
+
+  function runAway(e) {
+    // Update label
+    const labels = noLabels[slideIndex];
+    const count = noCounts[slideIndex];
+    noCounts[slideIndex]++;
+    if (count < labels.length) {
+      btn.textContent = labels[count];
+      btn.classList.add('wiggle');
+      setTimeout(() => btn.classList.remove('wiggle'), 400);
+    }
+
+    const containerRect = container.getBoundingClientRect();
+    const btnRect = btn.getBoundingClientRect();
+    const cardRect = btn.closest('.card').getBoundingClientRect();
+
+    // Get current position
+    let curLeft = btn.offsetLeft;
+    let curTop = btn.offsetTop;
+
+    // Figure out where mouse is relative to btn center
+    let mx = 0, my = 0;
+    if (e.clientX) {
+      mx = e.clientX - (btnRect.left + btnRect.width / 2);
+      my = e.clientY - (btnRect.top + btnRect.height / 2);
+    }
+    let mag = Math.sqrt(mx * mx + my * my) || 1;
+    let dx = -(mx / mag) * 160;
+    let dy = -(my / mag) * 120;
+
+    let newLeft = curLeft + dx;
+    let newTop = curTop + dy;
+
+    // Clamp within card bounds (roughly)
+    const cardW = cardRect.width - btnRect.width - 16;
+    const cardH = cardRect.height - btnRect.height - 16;
+    newLeft = Math.max(0, Math.min(newLeft, cardW));
+    newTop = Math.max(-40, Math.min(newTop, 60));
+
+    btn.style.left = newLeft + 'px';
+    btn.style.top = newTop + 'px';
+  }
+
+  btn.addEventListener('mouseover', runAway);
+  btn.addEventListener('click', runAway);
+  btn.addEventListener('touchstart', (e) => {
+    e.preventDefault();
+    runAway(e.touches[0] || e);
+  });
+
+  // Init position
+  btn.style.position = 'absolute';
+  btn.style.right = '0';
+  btn.style.top = '0';
+}
+
+setupNoButton('noBtn1', 0);
+setupNoButton('noBtn2', 1);
+setupNoButton('noBtn3', 2);
+setupNoButton('noBtn4', 3);
+
+// Sparkles on click
+function spawnSparkles(count = 8) {
+  for (let i = 0; i < count; i++) {
+    setTimeout(() => {
+      const s = document.createElement('div');
+      s.className = 'sparkle';
+      s.style.left = (20 + Math.random() * 60) + 'vw';
+      s.style.top = (20 + Math.random() * 60) + 'vh';
+      s.style.background = ['#ff85a1','#c9b8ff','#b8f0e6','#ffe599','white'][Math.floor(Math.random()*5)];
+      document.body.appendChild(s);
+      setTimeout(() => s.remove(), 900);
+    }, i * 60);
+  }
+}
+
+// Floating emojis
+const floatyEmojis = ['🌸','✨','🫧','💕','⭐','🌷','🍓','💖','🌈','🎀','🌙','🦋'];
+function spawnFloaty() {
+  const el = document.createElement('div');
+  el.className = 'floaty';
+  el.textContent = floatyEmojis[Math.floor(Math.random() * floatyEmojis.length)];
+  el.style.left = Math.random() * 95 + 'vw';
+  el.style.animationDuration = (7 + Math.random() * 8) + 's';
+  el.style.animationDelay = '0s';
+  el.style.fontSize = (1 + Math.random() * 1.2) + 'rem';
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 16000);
+}
+setInterval(spawnFloaty, 1200);
+for (let i = 0; i < 5; i++) spawnFloaty();
+
+// Heart rain for final
+function startHeartRain() {
+  const container = document.getElementById('heartRain');
+  const hearts = ['💖','💗','💝','💓','🩷','💕','🫶'];
+  for (let i = 0; i < 30; i++) {
+    setTimeout(() => {
+      const h = document.createElement('div');
+      h.className = 'heart-drop';
+      h.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+      h.style.left = Math.random() * 100 + 'vw';
+      h.style.animationDuration = (2 + Math.random() * 3) + 's';
+      h.style.animationDelay = Math.random() * 2 + 's';
+      h.style.fontSize = (1 + Math.random() * 1.5) + 'rem';
+      container.appendChild(h);
+      setTimeout(() => h.remove(), 6000);
+    }, i * 100);
+  }
+  // keep raining
+  setTimeout(() => {
+    for (let i = 0; i < 15; i++) {
+      setTimeout(() => {
+        const h = document.createElement('div');
+        h.className = 'heart-drop';
+        h.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+        h.style.left = Math.random() * 100 + 'vw';
+        h.style.animationDuration = (2 + Math.random() * 3) + 's';
+        h.style.fontSize = (1 + Math.random() * 1.5) + 'rem';
+        container.appendChild(h);
+        setTimeout(() => h.remove(), 5000);
+      }, i * 150);
+    }
+  }, 3000);
+}
+
+// Cursor sparkle
+document.addEventListener('mousemove', (e) => {
+  if (Math.random() > 0.88) {
+    const s = document.createElement('div');
+    s.className = 'sparkle';
+    s.style.left = e.clientX + 'px';
+    s.style.top = e.clientY + 'px';
+    s.style.width = '4px';
+    s.style.height = '4px';
+    s.style.background = ['#ff85a1','#c9b8ff','#b8f0e6','#ffe599'][Math.floor(Math.random()*4)];
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 700);
+  }
+});
+</script>
+</body>
+</html>
